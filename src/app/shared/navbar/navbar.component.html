@@ -1,0 +1,37 @@
+<header class="bg-slate-900 text-white shadow-md sticky top-0 z-50">
+  <div class="container mx-auto px-6 py-3 flex justify-between items-center">
+    
+    <a routerLink="/" class="text-2xl font-bold tracking-wide">
+      E-Shop 🛍️
+    </a>
+
+    <nav class="flex items-center space-x-6 text-lg font-medium">
+      <a routerLink="/products"
+         routerLinkActive="text-yellow-400"
+         class="hover:text-yellow-300 transition">
+        Products
+      </a>
+
+      <a routerLink="/wishlist"
+         routerLinkActive="text-yellow-400"
+         class="hover:text-yellow-300 transition relative">
+        ❤️ Wishlist
+        <span *ngIf="wishlistCount() > 0"
+              class="absolute -top-3 -right-4 bg-red-600 text-white text-xs w-5 h-5 flex items-center justify-center rounded-full">
+          {{ wishlistCount() }}
+        </span>
+      </a>
+
+      <a routerLink="/cart"
+         routerLinkActive="text-yellow-400"
+         class="hover:text-yellow-300 transition relative">
+        🛒 Cart
+        <span *ngIf="totalItems$ | async as count"
+              class="absolute -top-3 -right-4 bg-green-600 text-white text-xs w-5 h-5 flex items-center justify-center rounded-full">
+          {{ count }}
+        </span>
+      </a>
+    </nav>
+
+  </div>
+</header>

@@ -1,0 +1,31 @@
+<div class="container mx-auto px-6 py-6">
+  <h2 class="text-3xl font-bold mb-6">Checkout 🧾</h2>
+
+  <form [formGroup]="checkoutForm" (ngSubmit)="submitOrder()" class="bg-white p-6 shadow-lg rounded-lg">
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <input formControlName="name" type="text" placeholder="Full Name" class="form-input" required>
+      <input formControlName="email" type="email" placeholder="Email" class="form-input" required>
+      <input formControlName="address" type="text" placeholder="Address" class="form-input" required>
+      <input formControlName="phone" type="tel" placeholder="Phone" class="form-input" required>
+    </div>
+
+    <div class="mt-6 bg-gray-50 p-4 rounded-lg">
+      <h4 class="font-bold text-lg mb-3">Order Summary</h4>
+
+      <ng-container *ngIf="items.length > 0">
+        <div *ngFor="let i of items" class="flex justify-between border-b py-2">
+          <span>{{ i.name }} x {{ i.quantity }}</span>
+          <span>₹{{ i.price * i.quantity }}</span>
+        </div>
+      </ng-container>
+
+      <p class="text-xl font-bold mt-3">Total: ₹{{ totalAmount }}</p>
+    </div>
+
+    <button type="submit"
+      class="mt-6 bg-green-600 text-white px-6 py-2 rounded-lg text-lg w-full hover:bg-green-700">
+      Place Order →
+    </button>
+  </form>
+</div>

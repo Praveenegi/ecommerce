@@ -1,0 +1,60 @@
+<div class="container mx-auto px-6 py-10" *ngIf="product">
+  
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+
+    <!-- PRODUCT IMAGE -->
+    <div class="bg-white rounded-xl shadow-md p-4">
+      <img [src]="product.imageUrl"
+           class="rounded-xl w-full object-cover h-96" />
+    </div>
+
+    <!-- PRODUCT DETAILS -->
+    <div>
+      <h1 class="text-4xl font-bold text-gray-900 mb-2">
+        {{ product.name }}
+      </h1>
+
+      <p class="text-gray-600 text-lg mb-4">
+        {{ product.description }}
+      </p>
+
+      <!-- Rating -->
+      <div class="flex items-center mb-4">
+        <span class="text-yellow-400 text-xl">★ ★ ★ ★ ☆</span>
+        <span class="ml-2 text-gray-500 text-sm">4.0 / 5</span>
+      </div>
+
+      <!-- Price -->
+      <p class="text-green-700 font-bold text-3xl mb-4">
+        ₹{{ product.price }}
+      </p>
+
+      <!-- STOCK -->
+      <span class="bg-green-100 text-green-700 text-sm px-3 py-1 rounded-full">
+        In Stock
+      </span>
+
+      <!-- BUTTONS -->
+      <div class="mt-8 space-y-3">
+        <button (click)="addToCart()"
+          class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold text-lg">
+          🛒 Add to Cart
+        </button>
+
+        <button (click)="toggleWishlist()"
+          class="w-full py-3 rounded-lg font-semibold text-lg border"
+          [ngClass]="inWishlist() ? 'bg-red-600 text-white' : 'bg-gray-900 text-white'">
+          ❤️ {{ inWishlist() ? 'Remove from Wishlist' : 'Add to Wishlist' }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back Button -->
+  <button 
+  class="mt-4 bg-gray-800 text-white px-6 py-2 rounded-lg hover:bg-black transition"
+  (click)="goBack()">
+  ← Back to Products
+</button>
+
+</div>
